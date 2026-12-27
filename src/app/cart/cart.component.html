@@ -1,0 +1,37 @@
+<div class="promo">YEAR-END TECH SALE · <strong>Extra savings on selected laptops</strong></div>
+<nav class="shop-nav">
+  <div class="shop-nav__inner">
+    <a class="shop-brand" routerLink="/header">⌁ Laptop<b>Store</b></a>
+    <div class="shop-links">
+      <a routerLink="/header" routerLinkActive="active">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/offers" routerLinkActive="active">Offers</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      
+      <a routerLink="/cart" class="shop-cart">Cart</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <h1 class="page-title">Your cart</h1>
+  <p class="page-sub" *ngIf="cartItems && cartItems.length > 0">{{ cartItems.length }} item(s) ready to order.</p>
+
+  <div class="empty" *ngIf="!cartItems || cartItems.length === 0">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <h3>Your cart is empty</h3>
+    <p>Add a laptop to see it here.</p>
+    <a routerLink="/products" class="btn btn-primary">Browse laptops</a>
+  </div>
+
+  <div class="cart-item" *ngFor="let item of cartItems">
+    <img [src]="item.image" alt="{{ item.brand }} {{ item.model }}">
+    <div class="cart-item__info">
+      <b>{{ item.brand }} - {{ item.model }}</b>
+      <span>Rs. {{ item.price }}</span>
+    </div>
+    <button class="btn btn-primary" (click)="buy(item)">View to buy</button>
+    <button type="button" class="btn btn-danger" (click)="removeFromCart(item)">Remove</button>
+  </div>
+</main>

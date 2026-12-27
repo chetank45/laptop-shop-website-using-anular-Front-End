@@ -1,0 +1,19 @@
+<div class="demo-bar" *ngIf="demoMode">Demo mode: sample data only, no server. Orders and sign-ups are not saved.</div>
+<div class="app-toast" [class.app-toast--error]="toast.type === 'error'" *ngIf="toast.message" role="status" aria-live="polite">{{ toast.message }}</div>
+
+<router-outlet></router-outlet>
+
+<footer class="shop-footer">
+  <div class="shop-footer__inner">
+    <div>
+      <h3>⌁ LaptopStore</h3>
+      <p>Technology that moves with you. &copy; 2026 LaptopStore.</p>
+    </div>
+    <div class="shop-footer__social">
+      <a href="https://www.youtube.com/watch?v=X9uLRXO_iLk" rel="nofollow" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://www.facebook.com/chetan.kute.129" rel="nofollow" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://instagram.com/darshan.r.gondkar" rel="nofollow" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://github.com/DarshanGondkar" rel="nofollow" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+  </div>
+</footer>

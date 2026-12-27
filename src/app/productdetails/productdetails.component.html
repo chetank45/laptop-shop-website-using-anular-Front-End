@@ -1,0 +1,123 @@
+<div class="promo">YEAR-END TECH SALE · <strong>Extra savings on selected laptops</strong></div>
+<nav class="shop-nav">
+  <div class="shop-nav__inner">
+    <a class="shop-brand" routerLink="/header">⌁ Laptop<b>Store</b></a>
+    <div class="shop-links">
+      <a routerLink="/header" routerLinkActive="active">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/offers" routerLinkActive="active">Offers</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      
+      <a routerLink="/cart" class="shop-cart">Cart</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page" *ngIf="laptop">
+  <a class="back-link" routerLink="/products">← Back to laptops</a>
+
+  <div class="pd">
+    <section class="pd__gallery">
+      <img [src]="laptop.image" class="pd__main" alt="{{ laptop.brand }} {{ laptop.model }}" />
+      <div class="pd__thumbs" *ngIf="gallery.length > 0">
+        <img *ngFor="let g of gallery" [src]="g" alt="More photos of {{ laptop.model }}" />
+      </div>
+    </section>
+
+    <section class="pd__info">
+      <span class="product-card__brand">{{ laptop.brand }}</span>
+      <h1>{{ laptop.model }}</h1>
+      <span class="price">Rs. {{ laptop.price | number:'1.0-0' }}</span>
+      <p class="pd__desc">{{ laptop.description }}</p>
+
+      <div class="pd__actions">
+        <button type="button" class="btn btn-primary btn-lg" (click)="openCheckout('online')">Buy now</button>
+        <button type="button" class="btn btn-outline btn-lg" (click)="openCheckout('cod')">Cash on delivery</button>
+        <button type="button" class="btn btn-outline btn-lg" (click)="addToCart()">Add to cart</button>
+      </div>
+      <div class="pd__note">You will enter your delivery details in the next step.</div>
+    </section>
+  </div>
+</main>
+
+<!-- Checkout dialog -->
+<div class="dlg-backdrop" *ngIf="checkoutOpen" (click)="closeCheckout()">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="co-title" (click)="$event.stopPropagation()">
+    <div class="dlg__head">
+      <h2 id="co-title">Delivery details</h2>
+      <button type="button" class="dlg__close" (click)="closeCheckout()" aria-label="Close">✕</button>
+    </div>
+
+    <div class="co-summary" *ngIf="laptop">
+      <img [src]="laptop.image" alt="" />
+      <div><b>{{ laptop.brand }} {{ laptop.model }}</b><span>Rs. {{ laptop.price | number:'1.0-0' }} each</span></div>
+      <strong>Rs. {{ total | number:'1.0-0' }}</strong>
+    </div>
+
+    <div class="alert-error" *ngIf="errorMsg" role="alert">{{ errorMsg }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="pay-options" role="radiogroup" aria-label="Payment method">
+        <label class="pay-option" [class.on]="form.value.payment === 'cod'">
+          <input type="radio" formControlName="payment" value="cod" />
+          <span><b>Cash on delivery</b><small>Pay when it arrives</small></span>
+        </label>
+        <label class="pay-option" [class.on]="form.value.payment === 'online'">
+          <input type="radio" formControlName="payment" value="online" />
+          <span><b>Pay online</b><small>Secure payment window</small></span>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <div class="field" [class.invalid]="c('fullName').invalid && c('fullName').touched">
+          <label for="co-name">Full name</label>
+          <input id="co-name" type="text" formControlName="fullName" autocomplete="name" placeholder="Your full name" />
+          <small class="field-error" *ngIf="c('fullName').touched && c('fullName').invalid">Enter your full name (at least 3 letters).</small>
+        </div>
+        <div class="field" [class.invalid]="c('phone').invalid && c('phone').touched">
+          <label for="co-phone">Mobile number</label>
+          <input id="co-phone" type="text" inputmode="numeric" maxlength="10" formControlName="phone" autocomplete="tel" placeholder="10-digit mobile number" />
+          <small class="field-error" *ngIf="c('phone').touched && c('phone').invalid">Enter a valid 10-digit Indian mobile number.</small>
+        </div>
+        <div class="field full" [class.invalid]="c('email').invalid && c('email').touched">
+          <label for="co-email">Email address</label>
+          <input id="co-email" type="email" formControlName="email" autocomplete="email" placeholder="you@example.com" />
+          <small class="field-error" *ngIf="c('email').touched && c('email').invalid">Enter a valid email address.</small>
+        </div>
+        <div class="field full" [class.invalid]="c('address').invalid && c('address').touched">
+          <label for="co-address">Delivery address</label>
+          <input id="co-address" type="text" formControlName="address" autocomplete="street-address" placeholder="House no, street, city, pincode" />
+          <small class="field-error" *ngIf="c('address').touched && c('address').invalid">Enter your full address (at least 10 characters).</small>
+        </div>
+        <div class="field" [class.invalid]="c('items').invalid && c('items').touched">
+          <label for="co-qty">Quantity</label>
+          <input id="co-qty" type="number" min="1" max="10" formControlName="items" />
+          <small class="field-error" *ngIf="c('items').touched && c('items').invalid">Choose between 1 and 10.</small>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="submitting">
+        <span class="spinner" *ngIf="submitting"></span>
+        {{ submitting ? 'Please wait…' : (form.value.payment === 'online' ? 'Pay Rs. ' + (total | number:'1.0-0') : 'Place order · Rs. ' + (total | number:'1.0-0')) }}
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Order placed (animated) -->
+<div class="dlg-backdrop" *ngIf="success" role="dialog" aria-modal="true" aria-labelledby="ok-title">
+  <div class="dlg success">
+    <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="check" viewBox="0 0 52 52" aria-hidden="true">
+      <circle class="check__circle" cx="26" cy="26" r="24" fill="none" />
+      <path class="check__tick" fill="none" d="M14 27l8 8 16-18" />
+    </svg>
+    <h2 id="ok-title">Order placed!</h2>
+    <p *ngIf="lastOrder">
+      Thank you, {{ lastOrder.name }}. Your order for {{ lastOrder.qty }} laptop(s), total Rs. {{ lastOrder.total | number:'1.0-0' }},
+      {{ lastOrder.mode === 'cod' ? 'will be delivered and you pay on delivery.' : 'is paid and will be delivered soon.' }}
+    </p>
+    <button type="button" class="btn btn-primary btn-lg" (click)="continueShopping()">Continue shopping</button>
+  </div>
+</div>

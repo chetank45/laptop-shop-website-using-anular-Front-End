@@ -1,0 +1,56 @@
+<div class="promo">YEAR-END TECH SALE · <strong>Extra savings on selected laptops</strong></div>
+<div class="shop-nav"><div class="shop-nav__inner">
+  <a class="shop-brand">⌁ Laptop<b>Store</b></a>
+  <div class="shop-links"><a [routerLink]="['/login']">Sign in</a></div>
+</div></div>
+
+<div class="auth">
+  <aside class="auth__panel">
+    <div class="eyebrow">LaptopStore</div>
+    <h2>Create your account.</h2>
+    <p>Join in a minute and start ordering.</p>
+    <ul><li>Top laptop brands in one place</li><li>Pay online or cash on delivery</li><li>Offers and combo deals</li></ul>
+  </aside>
+  <section class="auth__card">
+    <h1>User registration</h1>
+    <p class="sub">Fill in your details below.</p>
+    <form #f="ngForm" (ngSubmit)="userSignup()" novalidate>
+      <div class="row g-3 mb-3">
+        <div class="col-sm-6 field mb-0" [class.invalid]="u.invalid && u.touched">
+          <label for="r-user">Username</label>
+          <input id="r-user" type="text" placeholder="Enter username" required minlength="3" [(ngModel)]="username" name="username" #u="ngModel" />
+          <small class="field-error" *ngIf="u.touched && u.errors?.['required']">Username is required.</small>
+          <small class="field-error" *ngIf="u.touched && u.errors?.['minlength']">At least 3 characters.</small>
+        </div>
+        <div class="col-sm-6 field mb-0" [class.invalid]="em.invalid && em.touched">
+          <label for="r-mail">Email address</label>
+          <input id="r-mail" type="email" placeholder="Enter your email" required email [(ngModel)]="email" name="email" #em="ngModel" />
+          <small class="field-error" *ngIf="em.touched && em.invalid">Enter a valid email address.</small>
+        </div>
+        <div class="col-sm-6 field mb-0" [class.invalid]="ag.invalid && ag.touched">
+          <label for="r-age">Age</label>
+          <input id="r-age" type="text" placeholder="Enter your age" required pattern="^[0-9]{1,3}$" [(ngModel)]="age" name="age" #ag="ngModel" />
+          <small class="field-error" *ngIf="ag.touched && ag.invalid">Enter your age in numbers.</small>
+        </div>
+        <div class="col-sm-6 field mb-0" [class.invalid]="ad.invalid && ad.touched">
+          <label for="r-addr">Address</label>
+          <input id="r-addr" type="text" placeholder="Enter your address" required [(ngModel)]="address" name="address" #ad="ngModel" />
+          <small class="field-error" *ngIf="ad.touched && ad.invalid">Address is required.</small>
+        </div>
+        <div class="col-sm-6 field mb-0" [class.invalid]="pw.invalid && pw.touched">
+          <label for="r-pass">Password</label>
+          <input id="r-pass" type="password" placeholder="Create a password" required minlength="6" [(ngModel)]="password" name="password" #pw="ngModel" />
+          <small class="field-error" *ngIf="pw.touched && pw.errors?.['required']">Password is required.</small>
+          <small class="field-error" *ngIf="pw.touched && pw.errors?.['minlength']">At least 6 characters.</small>
+        </div>
+        <div class="col-sm-6 field mb-0" [class.invalid]="password !== confirmPassword && cp.touched">
+          <label for="r-conf">Confirm password</label>
+          <input id="r-conf" type="password" placeholder="Confirm password" required [(ngModel)]="confirmPassword" name="confirmPassword" #cp="ngModel" />
+          <small class="field-error" *ngIf="password !== confirmPassword && cp.touched">Passwords do not match.</small>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="f.invalid || password !== confirmPassword">Sign up</button>
+      <p class="text-center mt-4 mb-0">Already have an account? <a class="auth__link" [routerLink]="['/login']">Sign in</a></p>
+    </form>
+  </section>
+</div>

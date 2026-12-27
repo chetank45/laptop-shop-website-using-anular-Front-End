@@ -1,0 +1,45 @@
+<div class="promo">YEAR-END TECH SALE · <strong>Extra savings on selected laptops</strong></div>
+<nav class="shop-nav">
+  <div class="shop-nav__inner">
+    <a class="shop-brand" routerLink="/header">⌁ Laptop<b>Store</b></a>
+    <div class="shop-links">
+      <a routerLink="/header" routerLinkActive="active">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/offers" routerLinkActive="active">Offers</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      
+      <a routerLink="/cart" class="shop-cart">Cart</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <h1 class="page-title">Find your perfect laptop</h1>
+  <p class="page-sub">Search by name or filter by brand.</p>
+
+  <div class="toolbar">
+    <input class="search" type="search" placeholder="Search laptops..." aria-label="Search laptops" (input)="onSearch($any($event.target).value)" />
+    <div class="filters">
+      <button type="button" class="chip" *ngFor="let b of brands" [class.active]="b === brandFilter" (click)="setBrand(b)">{{ b === 'All' ? 'All laptops' : b }}</button>
+    </div>
+  </div>
+
+  <div class="products">
+    <article class="product-card" *ngFor="let l of filteredLaptops | paginate: { itemsPerPage: count, currentPage: p }">
+      <div class="product-card__img"><img [src]="l.image" alt="{{ l.brand }} {{ l.model }}" /></div>
+      <div class="product-card__body">
+        <span class="product-card__brand">{{ l.brand }}</span>
+        <h2 class="product-card__name">{{ l.model }}</h2>
+        <div class="price">Rs. {{ l.price }}</div>
+        <div class="product-card__foot"><button class="btn" (click)="showProductDetails(l.id)">View details</button></div>
+      </div>
+    </article>
+    <div class="nores" *ngIf="laptop && laptop.length === 0">No laptops have been added yet. Add products from the admin dashboard.</div>
+    <div class="nores" *ngIf="laptop && laptop.length > 0 && filteredLaptops.length === 0">No laptops match your search.</div>
+  </div>
+
+  <div class="text-center">
+    <pagination-controls (pageChange)="goToNextPage($event)"></pagination-controls>
+  </div>
+</main>

@@ -1,0 +1,51 @@
+<div class="promo">YEAR-END TECH SALE · <strong>Extra savings on selected laptops</strong></div>
+<div class="shop-nav"><div class="shop-nav__inner">
+  <a class="shop-brand" routerLink="/header">⌁ Laptop<b>Store</b></a>
+  <div class="shop-links"><a routerLink="/products">Products</a><a routerLink="/cart" class="shop-cart">Cart</a></div>
+</div></div>
+
+<main class="page">
+  <section class="form-card">
+    <h1>Delivery details</h1>
+    <p class="sub">Tell us where to deliver your laptop.</p>
+    <div class="alert-error" *ngIf="errorMsg" role="alert">{{ errorMsg }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-grid">
+        <div class="field" [class.invalid]="c('username').invalid && c('username').touched">
+          <label for="u-name">Full name</label>
+          <input id="u-name" type="text" formControlName="username" placeholder="Your full name" />
+          <small class="field-error" *ngIf="c('username').touched && c('username').invalid">Enter your full name (at least 3 letters).</small>
+        </div>
+        <div class="field" [class.invalid]="c('contact').invalid && c('contact').touched">
+          <label for="u-phone">Mobile number</label>
+          <input id="u-phone" type="text" inputmode="numeric" maxlength="10" formControlName="contact" placeholder="10-digit mobile number" />
+          <small class="field-error" *ngIf="c('contact').touched && c('contact').invalid">Enter a valid 10-digit Indian mobile number.</small>
+        </div>
+        <div class="field full" [class.invalid]="c('email').invalid && c('email').touched">
+          <label for="u-email">Email address</label>
+          <input id="u-email" type="email" formControlName="email" placeholder="you@example.com" />
+          <small class="field-error" *ngIf="c('email').touched && c('email').invalid">Enter a valid email address.</small>
+        </div>
+        <div class="field full" [class.invalid]="c('address').invalid && c('address').touched">
+          <label for="u-address">Delivery address</label>
+          <input id="u-address" type="text" formControlName="address" placeholder="House no, street, city, pincode" />
+          <small class="field-error" *ngIf="c('address').touched && c('address').invalid">Enter your full address (at least 10 characters).</small>
+        </div>
+        <div class="field" [class.invalid]="c('product').invalid && c('product').touched">
+          <label for="u-product">Laptop</label>
+          <input id="u-product" type="text" formControlName="product" placeholder="Brand and model" />
+          <small class="field-error" *ngIf="c('product').touched && c('product').invalid">Enter the laptop you ordered.</small>
+        </div>
+        <div class="field" [class.invalid]="c('items').invalid && c('items').touched">
+          <label for="u-items">Quantity</label>
+          <input id="u-items" type="number" min="1" max="10" formControlName="items" />
+          <small class="field-error" *ngIf="c('items').touched && c('items').invalid">Choose between 1 and 10.</small>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg w-100" [disabled]="saving">
+        <span class="spinner" *ngIf="saving"></span>{{ saving ? 'Saving…' : 'Save details' }}
+      </button>
+    </form>
+  </section>
+</main>

@@ -1,0 +1,56 @@
+<div class="promo">YEAR-END TECH SALE · <strong>Extra savings on selected laptops</strong></div>
+<nav class="shop-nav">
+  <div class="shop-nav__inner">
+    <a class="shop-brand" routerLink="/header">⌁ Laptop<b>Store</b></a>
+    <div class="shop-links">
+      <a routerLink="/header" routerLinkActive="active">Home</a>
+      <a routerLink="/products" routerLinkActive="active">Products</a>
+      <a routerLink="/offers" routerLinkActive="active">Offers</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      <a href="login" (click)="logout()">Logout</a>
+      <a routerLink="/cart" class="shop-cart">Cart</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero__copy">
+      <div class="eyebrow">Find your next upgrade</div>
+      <h1>Power through<br>what’s next.</h1>
+      <p>Explore laptops built for work, creativity and play. Find the right performance for your everyday.</p>
+      <div class="hero__cta">
+        <a routerLink="/products" class="btn btn-white btn-lg">Explore laptops &nbsp;→</a>
+        <a routerLink="/offers" class="btn btn-lg" style="color:#fff;border-color:#ffffff55">View offers</a>
+      </div>
+      <small>Pay online or cash on delivery · Image gallery on every laptop</small>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="hero__laptop"><div class="hero__screen"></div><div class="hero__base"></div></div>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="perk"><span>🚚</span><div><b>Home delivery</b><small>Order from anywhere</small></div></div>
+    <div class="perk"><span>🛡️</span><div><b>Secure payments</b><small>Online or on delivery</small></div></div>
+    <div class="perk"><span>🏷️</span><div><b>Real offers</b><small>Combo deals on popular models</small></div></div>
+    <div class="perk"><span>🎧</span><div><b>Support</b><small>Contact us anytime</small></div></div>
+  </section>
+
+  <div class="heading">
+    <div><h2>Find your perfect laptop</h2><p>Devices for every kind of work.</p></div>
+    <a class="link" routerLink="/products">View all products →</a>
+  </div>
+  <section class="cats">
+    <a class="cat" routerLink="/products"><span>🎓</span><h3>Work &amp; study</h3><p>Light, affordable, all-day use</p></a>
+    <a class="cat" routerLink="/products"><span>🎮</span><h3>Gaming</h3><p>Fast graphics and smooth play</p></a>
+    <a class="cat" routerLink="/products"><span>🎨</span><h3>Creator</h3><p>Power for design and video</p></a>
+    <a class="cat" routerLink="/products"><span>💼</span><h3>Business</h3><p>Reliable machines for work</p></a>
+  </section>
+
+  <section class="deal">
+    <div><h2>Upgrade smarter. Save more.</h2><p>Up to 50% off on selected laptops. Spend Rs.50000 or more and get combo offers.</p></div>
+    <a routerLink="/offers" class="btn btn-primary btn-lg">Explore offers →</a>
+  </section>
+</main>
